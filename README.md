@@ -1,167 +1,95 @@
-# <App Name>
+# Matchiva — Traditional World Culture Explorer
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
-
----
-
-## Description
-
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+> **Platform:** Android (Flutter / Material 3)  
+> **Latest Release:** `v1.0.0` — `apk/matchiva.apk` (`49.1 MB`)  
+> **Status:** Completed
 
 ---
 
-## Outcome
+## Overview
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+**Matchiva** is a mobile-friendly Flutter application designed to make learning about global cultures, heritage, and sustainable traditions engaging and interactive. Users can explore **20 country profiles plus an International (Global) profile**, inspect **food, clothing, festivals, and traditions** with country flags and custom illustrations, and reinforce their knowledge through **interactive matching games, tiered quizzes, daily challenges, and achievement badges** — all persisted locally on the device.
 
 ---
 
-## Technology Used
+## Features
 
-| Category | Technology / Tool |
-|---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
-
----
-
-## Key Features
-
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+- **Animated Splash Screen:** Smooth **Matchiva** launch animation with gradient backdrop, globe emblem, and staggered title reveal.
+- **Home Dashboard:** Custom cultural hero banner (`matchiva_hero.jpg`), **Culture Highlights** carousel (`culture_highlights.jpg`), and quick-access navigation cards.
+- **Country & International Culture Profiles:** 21 profiles across Asia, Europe, Africa, the Americas, Oceania, and Global — each showing country flags (`🇮🇳`, `🇯🇵`, `🇲🇽`, etc.), region badges, and key traditions.
+- **Search & Category Filters:** Instant search bar with clear/reset actions, region filter chips, and topic category filters (`Rooftop`, `Cistern`, `Garden / Pit`, `Community`).
+- **Culture Detail View:** Dedicated cards for **Food**, **Clothing**, **Festivals**, and **Traditions** for every country.
+- **Interactive Culture Match Game:** 4 game modes (**Traditions**, **Festivals**, **Food**, **Clothing**) with live scoring (`+100`, `+25` streak bonus, `-10` mismatch), inline feedback banner, progress bar, and accuracy summary.
+- **Multiple-Choice Culture Quiz:** 3 difficulty levels (**Easy**, **Medium**, **Hard**) with **5 questions each** (15 total), instant answer explanations, and a dedicated **Quiz Results** screen.
+- **Daily Culture Challenge:** Date-based daily question awarding `+50 XP` saved directly to local progress.
+- **Badges, Rewards & Local Persistence:** Achievement badges screen with XP tracking and `shared_preferences` storage for quiz high scores, match game stats, and explored countries.
+- **Profile & Statistics Screen:** Displays explorer level, total XP, match rounds, best scores, countries explored, badges earned, and a reset option.
 
 ---
 
-## Screenshots
+## End Users
 
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
+- **Students & Learners** exploring global geography, history, festivals, cuisines, and traditional attire.
+- **Educators & Families** looking for a fun, visual, offline-ready quiz and matching game.
+- **Culture & Heritage Enthusiasts** interested in traditional architecture, clothing, and worldwide conservation practices.
+- **Casual Mobile Users** who enjoy bite-sized daily challenges, streaks, and XP rewards.
 
 ---
 
-## Latest Release & APK
+## Technical Flow
 
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+```mermaid
+flowchart TD
+    A["App Launch (main.dart)"] --> B["SplashScreen (2.2s Animation)"]
+    B --> C["Main Shell (app.dart - 5-Tab NavigationBar)"]
 
----
+    C --> D["Home (DashboardScreen)"]
+    C --> E["Countries (CountryProfilesScreen)"]
+    C --> F["Match (CultureMatchGameScreen)"]
+    C --> G["Quiz (CultureQuizScreen)"]
+    C --> H["Profile (ProfileStatsScreen)"]
 
-## Project Structure
+    D --> I["DailyChallengeScreen (+50 XP)"]
+    E --> J["Search + Region & Topic Filters"]
+    J --> K["CountryDetailScreen (Food, Clothing, Festivals, Traditions)"]
 
-```text
-.
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+    F --> L["4 Modes: Traditions / Festivals / Food / Clothing"]
+    L --> M["Score, Streak Bonus & Feedback Banner"]
+
+    G --> N["Difficulty: Easy / Medium / Hard (5 Qs each)"]
+    N --> O["QuizResultScreen (Score & Accuracy %)"]
+
+    I --> P["ProgressService (shared_preferences)"]
+    M --> P
+    O --> P
+    P --> H
+    P --> Q["AchievementsScreen (Badges & XP)"]
 ```
 
 ---
 
-## Getting Started (How to Run)
+## Tech Stack
 
-### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
+| Layer | Technology |
+|---|---|
+| **Framework & Language** | Flutter 3.50.4, Dart 3.14.4 |
+| **UI System** | Material 3 (`material_ui`), Light/Dark system theming |
+| **Local Storage** | `shared_preferences` (`ProgressService`, `StorageService`) |
+| **Build Output** | Android Release APK (`apk/matchiva.apk`) |
 
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
+---
 
-# 2. Install Flutter dependencies
+## Build & Install
+
+```powershell
 cd Source-Code
 flutter pub get
-
-# 3. Run the app
-flutter run
-```
-
-### Build Release APK
-```bash
-cd Source-Code
+flutter analyze
 flutter build apk --release
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
 
----
+Install on a connected Android device:
 
-## Testing & Verification
-
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
+```powershell
+adb install -r apk/matchiva.apk
+```
